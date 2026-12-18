@@ -1,7 +1,7 @@
 PODS:
-  - Parallaxer (4.0.0):
-    - Parallaxer/RxSwift (= 4.0.0)
   - Parallaxer/Base (4.0.0)
+  - Parallaxer/Combine (4.0.0):
+    - Parallaxer/Base
   - Parallaxer/RxSwift (4.0.0):
     - Parallaxer/Base
     - RxSwift
@@ -21,26 +21,36 @@ PODS:
     - RxSwiftExt/Core
 
 DEPENDENCIES:
-  - Parallaxer
+  - Parallaxer/Combine (from `https://github.com/Parallaxer/Parallaxer.git`, branch `combine`)
+  - Parallaxer/RxSwift (from `https://github.com/Parallaxer/Parallaxer.git`, branch `combine`)
   - RxCocoa (~> 5.0.0)
   - RxSwift (~> 5.0.0)
   - RxSwiftExt
 
 SPEC REPOS:
   trunk:
-    - Parallaxer
     - RxCocoa
     - RxRelay
     - RxSwift
     - RxSwiftExt
 
+EXTERNAL SOURCES:
+  Parallaxer:
+    :branch: combine
+    :git: https://github.com/Parallaxer/Parallaxer.git
+
+CHECKOUT OPTIONS:
+  Parallaxer:
+    :commit: 639f7aec47b9769757859fc65123d66832b6d0c4
+    :git: https://github.com/Parallaxer/Parallaxer.git
+
 SPEC CHECKSUMS:
-  Parallaxer: 83f485dd45874b81ec4c083281c5bead1c48452f
+  Parallaxer: d3e9a4625d39c676a00b2453b7ada998e88a3c94
   RxCocoa: e741b9749968e8a143e2b787f1dfbff2b63d0a5c
   RxRelay: d77f7d771495f43c556cbc43eebd1bb54d01e8e9
   RxSwift: e2dc62b366a3adf6a0be44ba9f405efd4c94e0c4
   RxSwiftExt: 4ca80336f43c28f11a2825cdd2fc61dd6c044697
 
-PODFILE CHECKSUM: 1e79f536648d24644ced992ba205f00f9a35ad09
+PODFILE CHECKSUM: 4d79764c5c3a89dff185e95d41adbe42e90aebe0
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.11.2
