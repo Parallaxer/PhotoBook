@@ -33,36 +33,36 @@ enum InfinitePageAnimation {
 
         // Only the slide is bounded. The cursor also pulses during scroll view bounce.
         let pulse = travel.morph(with: .oscillate(numberOfTimes: Double(lastPage)))
-        let firstToCenter = left?.value(from: 0, to: center) ?? 0
-        let centerToLast = right?.value(from: 0, to: lastDot - center) ?? 0
+        let firstToCenter = left?.progress.value(from: 0, to: center) ?? 0
+        let centerToLast = right?.progress.value(from: 0, to: lastDot - center) ?? 0
         return IndicatorEffect(
-            scroll: wrapping?.value(from: 0, to: extra) ?? 0,
+            scroll: wrapping?.progress.value(from: 0, to: extra) ?? 0,
             cursor: firstToCenter + centerToLast,
-            scale: pulse.value(from: 0.6, to: 1))
+            scale: pulse.progress.value(from: 0.6, to: 1))
     }
 
     static func waypoint(index: Int, count: Int, indicator: IndicatorEffect) -> Waypoint {
         let halfWidth = CGFloat(count / 2)
-        guard let strip = try? ParallaxInterval<CGFloat>(from: -0.5, to: CGFloat(count) - 0.5),
-              let squaredDistance = try? ParallaxInterval<CGFloat>(from: 0, to: halfWidth * halfWidth)
+        guard let strip = ParallaxInterval<CGFloat>(from: -0.5, to: CGFloat(count) - 0.5),
+              let squaredDistance = ParallaxInterval<CGFloat>(from: 0, to: halfWidth * halfWidth)
         else { return Waypoint(slot: 0, appearance: Appearance(scale: 0.6, opacity: 0.75)) }
 
         // Wrap each waypoint at the strip's edge, half a diameter past the last center.
         let slot = ParallaxTransform(interval: strip, parallaxValue: CGFloat(index) - indicator.scroll)
-            .morph(with: .wrap)
+            .morph(with: .wrapWaypoint)
             .parallaxValue()
         let distance = slot - indicator.cursor
         let falloff = ParallaxTransform(interval: squaredDistance, parallaxValue: distance * distance)
             .morph(with: .clampToUnitInterval)
         let appearance = Appearance(
-            scale: falloff.value(from: 0.6, to: 0.25),
-            opacity: Double(falloff.value(from: 0.75, to: 0.5)))
+            scale: falloff.progress.value(from: 0.6, to: 0.25),
+            opacity: falloff.progress.value(from: 0.75, to: 0.5))
         return Waypoint(slot: slot, appearance: appearance)
     }
 }
 
 private extension PositionCurve {
-    static let wrap = PositionCurve.custom { position in
+    static let wrapWaypoint = PositionCurve.custom { position in
         let fraction = position - position.rounded(.down)
         // A rounding error at the seam would put the dot on the opposite edge for one frame.
         return 1 - fraction < 1e-10 ? 0 : fraction
@@ -72,7 +72,7 @@ private extension PositionCurve {
 private extension ParallaxTransform where ValueType == CGFloat {
     // Short books have no wrapping interval and may have no right edge.
     func focused(from start: CGFloat, to end: CGFloat) -> Self? {
-        guard let interval = try? ParallaxInterval(from: start, to: end) else { return nil }
+        guard let interval = ParallaxInterval(from: start, to: end) else { return nil }
         return focus(on: interval).morph(with: .clampToUnitInterval)
     }
 }

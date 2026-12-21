@@ -1,5 +1,7 @@
 import Parallaxer
+import ParallaxerRxSwift
 import RxCocoa
+import RxRelay
 import RxSwift
 import UIKit
 
@@ -15,18 +17,26 @@ final class PhotoBookViewController: UIViewController, UICollectionViewDelegate 
     private let disposeBag = DisposeBag()
     private let viewport = BehaviorRelay<CGSize>(value: .zero)
 
+    private static func bounds(_ span: CGFloat) -> ParallaxInterval<CGFloat>? {
+        guard span.isFinite, span > 0 else { return nil }
+        return ParallaxInterval(from: 0, to: span)
+    }
+
     /// Share a single scroll transform with the cells, selection and page indicator.
     private lazy var paging: Observable<PhotoBookAnimation> = {
         let count = photos.count
         guard count > 1 else { return .just(PhotoBookAnimation(page: 0, pageCount: count)) }
 
         // Each photo fills one page, with no gap between pages.
-        let lastOffset = viewport.map { $0.width * CGFloat(count - 1) }.filter { $0 > 0 }
+        let ranges = viewport.map { Self.bounds($0.width * CGFloat(count - 1)) }
 
         return collectionView.rx.contentOffset
             .map { $0.x }
-            .parallax(over: .interval(from: .just(0), to: lastOffset))
-            .map { PhotoBookAnimation(scroll: $0, pageCount: count) }
+            .parallax(whenAvailable: ranges)
+            .map { transform in
+                transform.map { PhotoBookAnimation(scroll: $0, pageCount: count) }
+                    ?? PhotoBookAnimation(page: 0, pageCount: count)
+            }
             .share(replay: 1)
     }()
 
@@ -43,8 +53,12 @@ final class PhotoBookViewController: UIViewController, UICollectionViewDelegate 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         let size = collectionView.bounds.size
-        let previous = viewport.value
-        guard size.width > 0, size.height > 0, size != previous else { return }
+        guard size != viewport.value else { return }
+        guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0 else {
+            if viewport.value != .zero { viewport.accept(.zero) }
+            return
+        }
+        let previous = verticalInteractionView.frame.size
 
         // Keep the same progress when the viewport changes size.
         let progress = previous.height > 0 ? verticalInteractionView.contentOffset.y / previous.height : 0
@@ -79,11 +93,11 @@ final class PhotoBookViewController: UIViewController, UICollectionViewDelegate 
         view.addSubview(verticalInteractionView)
 
         let animation = PhotoInfoAnimation()
-        let drawerHeight = viewport.map { $0.height }.filter { $0 > 0 }
+        let ranges = viewport.map { Self.bounds($0.height) }
         verticalInteractionView.rx.contentOffset
             .map { $0.y }
-            .parallax(over: .interval(from: .just(0), to: drawerHeight))
-            .map(animation.drawer(for:))
+            .parallax(whenAvailable: ranges)
+            .map { $0.map(animation.drawer(for:)) ?? DrawerEffect() }
             .subscribe(onNext: { [weak self] drawer in
                 guard let self = self else { return }
                 self.collectionView.isUserInteractionEnabled = drawer.isPagingEnabled

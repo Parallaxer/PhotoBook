@@ -3,19 +3,11 @@ An example app which showcases the [Parallaxer](https://github.com/Parallaxer/Pa
 
 ![Parallaxer in action](/../media/Media/demo.gif?raw=true "Parallaxer in action")
 
-## Requirements
-- Swift 5.0
-- iOS 15+
+## Getting started
 
-## Installation
+Open [PhotoBook.xcodeproj](PhotoBook.xcodeproj) in Xcode 15.4 or later and choose an iOS 15 or later simulator or device. Xcode resolves the Swift packages on first launch. Select a scheme below and press **⌘R**.
 
-Download the source, install the pods, and open the workspace in Xcode.
-```
-$ git clone https://github.com/Parallaxer/PhotoBook.git
-$ cd PhotoBook/
-$ pod install
-$ open PhotoBook.xcworkspace
-```
+All three apps use [Parallaxer 5.0.0](https://github.com/Parallaxer/Parallaxer/releases/tag/5.0.0). The UIKit app adds the RxSwift adapter, RxSwift 6, RxRelay and RxCocoa. The SwiftUI app adds the Combine adapter. Iris uses the core product alone.
 
 ## Run the demo
 
@@ -57,11 +49,12 @@ Both feed the same three animations.
 | Animation | What to try |
 | --- | --- |
 | [PhotoBookAnimation](Shared/Sources/Animations/PhotoBookAnimation.swift) | Pause halfway between photos. One oscillation makes the scale and fade symmetric about each page center. |
-| [PhotoInfoAnimation](Shared/Sources/Animations/PhotoInfoAnimation.swift) | Drag up slowly. The photo recedes immediately, while `focus(on:)` delays the drawer until the first quarter of the drag is complete. |
+| [PhotoInfoAnimation](Shared/Sources/Animations/PhotoInfoAnimation.swift) | Drag up slowly. The photo recedes immediately, while `progress.window(_:)` delays the drawer until the first quarter of the drag is complete. |
 | [InfinitePageAnimation](Shared/Sources/Animations/InfinitePageAnimation.swift) | Swipe through all ten photos. The cursor moves to the middle, the dots wrap underneath it, then the cursor moves to the last dot. |
 
-After `pod install`, run `Tests/Animations/run.sh` on macOS to check paging,
-indicator wrapping, and drawer behavior without starting a simulator.
+## Animation checks
+
+Run `Tests/Animations/run.sh` from this directory on macOS, or select the **AnimationChecks** scheme and run it on **My Mac**. The checks use the same Swift packages as the apps and cover paging, indicator wrapping, drawer behavior, changes in viewport size and Iris motion without a simulator.
 
 ## License
 

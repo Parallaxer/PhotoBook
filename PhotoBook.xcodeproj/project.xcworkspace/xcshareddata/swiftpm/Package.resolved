@@ -1,0 +1,24 @@
+{
+  "originHash" : "79d7789a35f1a4f8f876d597f0d80388aaa65d88c79fb9b9e98c01f694e5edeb",
+  "pins" : [
+    {
+      "identity" : "parallaxer",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Parallaxer/Parallaxer.git",
+      "state" : {
+        "revision" : "147e5a959bc6c16eabbe8181ff6ffd378f90cf6c",
+        "version" : "5.0.0"
+      }
+    },
+    {
+      "identity" : "rxswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ReactiveX/RxSwift.git",
+      "state" : {
+        "revision" : "132aea4f236ccadc51590b38af0357a331d51fa2",
+        "version" : "6.10.2"
+      }
+    }
+  ],
+  "version" : 3
+}

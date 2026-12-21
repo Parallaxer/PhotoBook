@@ -264,7 +264,7 @@ private struct IrisStage: View, Animatable {
 
     private func cover(_ plate: Plate, _ index: Int, _ motion: IrisMotion) -> some View {
         let height = layout.compact ? CGFloat(108) : 132
-        let turn = motion.turn.parallaxValue()
+        let turn = CGFloat(motion.turn.position)
         return VStack(alignment: .leading, spacing: 0) {
             HStack {
                 marker(plate, index)

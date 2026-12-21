@@ -19,7 +19,7 @@ struct ContactSheet: View {
             Canvas { context, size in
                 let count = (plates.count - 1) * 12
                 let end = CGFloat(plates.count - 1)
-                let cursor = motion.book.pages?.value(from: 0, to: end) ?? 0
+                let cursor = motion.book.pages?.progress.value(from: 0, to: end) ?? 0
                 for tick in 0...count {
                     let index = CGFloat(tick) / 12
                     let distance = abs(index - cursor)
@@ -41,7 +41,7 @@ struct ContactSheet: View {
                         Image(uiImage: plate.image)
                             .resizable()
                             .scaledToFill()
-                            .frame(width: base + growth * emphasis.parallaxValue(), height: layout.printHeight)
+                            .frame(width: base + growth * CGFloat(emphasis.position), height: layout.printHeight)
                             .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                             .opacity(emphasis.value(from: 0.61, to: 1))
                             .overlay(

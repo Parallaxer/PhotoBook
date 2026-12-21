@@ -65,9 +65,9 @@ struct OpticalPortrait: View {
     private var active: Plate { plates[motion.book.visiblePhotoIndex] }
 
     var center: CGPoint {
-        let focus = motion.alignment.point(from: layout.eye(of: first, chrome: chrome),
+        let focus = motion.alignment.value(from: layout.eye(of: first, chrome: chrome),
                                            to: layout.eye(of: next, chrome: chrome))
-        return motion.lens.point(from: focus, to: layout.loupeCenter)
+        return motion.lens.value(from: focus, to: layout.loupeCenter)
     }
 
     var radius: CGFloat {
@@ -79,7 +79,7 @@ struct OpticalPortrait: View {
         Canvas { context, size in
             let screen = CGRect(origin: .zero, size: size)
             let focus = center
-            let amount = motion.reduced ? 0 : motion.pulse.value(from: 0, to: 1)
+            let amount: CGFloat = motion.reduced ? 0 : motion.pulse.value(from: 0, to: 1)
             draw(first, in: context, around: focus, scale: 1 + amount * 0.13, angle: -amount * 3)
             if motion.turn.position > 0 {
                 reveal(in: context, size: size, focus: focus, amount: amount)
@@ -102,12 +102,12 @@ struct OpticalPortrait: View {
                 .init(color: ink, location: 1)
             ])
             overlay.fill(Path(screen), with: .linearGradient(gradient, startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
-            let depth = motion.lens.parallaxValue()
+            let depth = CGFloat(motion.lens.position)
             if depth > 0 {
                 overlay.fill(Path(screen), with: .color(ink.opacity(Double(depth) * 0.9)))
                 let frame = layout.frame(for: active)
                 let magnification = motion.lens.value(from: 1, to: zoom)
-                let target = motion.lens.point(from: active.eye, to: sample)
+                let target = motion.lens.value(from: active.eye, to: sample)
                 let w = frame.width * magnification
                 let h = frame.height * magnification
                 var loupe = overlay
@@ -160,14 +160,14 @@ struct OpticalPortrait: View {
             draw(next, in: glass, around: focus, scale: magnification, angle: amount * twist, alignEye: true)
             glass.stroke(aperture, with: .color(.white.opacity(Double(amount) * 0.6)), lineWidth: 2)
         }
-        disk(motion.outer.parallaxValue(), twist: 12, zoom: 0.36, opacity: 0.62)
-        disk(motion.middle.parallaxValue(), twist: -7, zoom: 0.22, opacity: 1)
-        disk(motion.inner.parallaxValue(), twist: 0, zoom: 0.045, opacity: 1)
+        disk(CGFloat(motion.outer.position), twist: 12, zoom: 0.36, opacity: 0.62)
+        disk(CGFloat(motion.middle.position), twist: -7, zoom: 0.22, opacity: 1)
+        disk(CGFloat(motion.inner.position), twist: 0, zoom: 0.045, opacity: 1)
     }
 
     private func engrave(in context: GraphicsContext, center: CGPoint, accent: Color) {
         let radius = self.radius
-        let depth = motion.lens.parallaxValue()
+        let depth = CGFloat(motion.lens.position)
         var dial = context
         dial.translateBy(x: center.x, y: center.y)
         if !motion.reduced {
