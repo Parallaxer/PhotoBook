@@ -11,28 +11,18 @@ PODS:
   - RxRelay (5.1.1):
     - RxSwift (~> 5)
   - RxSwift (5.0.1)
-  - RxSwiftExt (5.2.0):
-    - RxSwiftExt/Core (= 5.2.0)
-    - RxSwiftExt/RxCocoa (= 5.2.0)
-  - RxSwiftExt/Core (5.2.0):
-    - RxSwift (~> 5.0)
-  - RxSwiftExt/RxCocoa (5.2.0):
-    - RxCocoa (~> 5.0)
-    - RxSwiftExt/Core
 
 DEPENDENCIES:
   - Parallaxer/Combine (from `https://github.com/Parallaxer/Parallaxer.git`, branch `combine`)
   - Parallaxer/RxSwift (from `https://github.com/Parallaxer/Parallaxer.git`, branch `combine`)
   - RxCocoa (~> 5.0.0)
   - RxSwift (~> 5.0.0)
-  - RxSwiftExt
 
 SPEC REPOS:
   trunk:
     - RxCocoa
     - RxRelay
     - RxSwift
-    - RxSwiftExt
 
 EXTERNAL SOURCES:
   Parallaxer:
@@ -49,8 +39,7 @@ SPEC CHECKSUMS:
   RxCocoa: e741b9749968e8a143e2b787f1dfbff2b63d0a5c
   RxRelay: d77f7d771495f43c556cbc43eebd1bb54d01e8e9
   RxSwift: e2dc62b366a3adf6a0be44ba9f405efd4c94e0c4
-  RxSwiftExt: 4ca80336f43c28f11a2825cdd2fc61dd6c044697
 
-PODFILE CHECKSUM: 4d79764c5c3a89dff185e95d41adbe42e90aebe0
+PODFILE CHECKSUM: 6873a13cedf65c95ef32b998247da5e8ef86ceaa
 
 COCOAPODS: 1.11.2

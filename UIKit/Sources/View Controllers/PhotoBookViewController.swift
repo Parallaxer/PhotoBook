@@ -13,21 +13,15 @@ final class PhotoBookViewController: UIViewController, UICollectionViewDelegate 
 
     private let photos = PhotoInfo.defaultPhotos
     private let disposeBag = DisposeBag()
+    private let viewport = BehaviorRelay<CGSize>(value: .zero)
 
     /// Share a single scroll transform with the cells, selection and page indicator.
     private lazy var paging: Observable<PhotoBookAnimation> = {
         let count = photos.count
         guard count > 1 else { return .just(PhotoBookAnimation(page: 0, pageCount: count)) }
 
-        let layout = collectionView.collectionViewLayout as! PhotoBookCollectionViewLayout
-        let lastOffset = layout.numberOfItems.asObservable()
-            .map { [weak layout] count -> CGFloat? in
-                guard count > 1 else { return nil }
-                return layout?.rectForItem(atIndex: count - 1)?.minX
-            }
-            .skipNil()
-            .filter { $0 > 0 }
-            .distinctUntilChanged()
+        // Each photo fills one page, with no gap between pages.
+        let lastOffset = viewport.map { $0.width * CGFloat(count - 1) }.filter { $0 > 0 }
 
         return collectionView.rx.contentOffset
             .map { $0.x }
@@ -37,11 +31,10 @@ final class PhotoBookViewController: UIViewController, UICollectionViewDelegate 
     }()
 
     private let verticalInteractionView = UIScrollView()
-    private let drawerHeight = BehaviorRelay<CGFloat>(value: 0)
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        infinitePageView.numberOfPages = photos.count
+        infinitePageView.configure(pageCount: photos.count)
         collectionView.reloadData()
         setUpPhotoBookInteraction()
         setUpPhotoInfoInteraction()
@@ -49,16 +42,16 @@ final class PhotoBookViewController: UIViewController, UICollectionViewDelegate 
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        let height = view.bounds.height
-        guard height > 0, height != drawerHeight.value else { return }
+        let size = collectionView.bounds.size
+        let previous = viewport.value
+        guard size.width > 0, size.height > 0, size != previous else { return }
 
         // Keep the same progress when the viewport changes size.
-        let oldHeight = drawerHeight.value
-        let progress = oldHeight > 0 ? verticalInteractionView.contentOffset.y / oldHeight : 0
-        verticalInteractionView.frame.size.height = height
-        verticalInteractionView.contentSize = CGSize(width: view.bounds.width, height: height * 2)
-        drawerHeight.accept(height)
-        verticalInteractionView.contentOffset.y = height * progress
+        let progress = previous.height > 0 ? verticalInteractionView.contentOffset.y / previous.height : 0
+        verticalInteractionView.frame.size.height = size.height
+        verticalInteractionView.contentSize = CGSize(width: size.width, height: size.height * 2)
+        viewport.accept(size)
+        verticalInteractionView.contentOffset.y = size.height * progress
     }
 
     override var prefersStatusBarHidden: Bool { true }
@@ -86,9 +79,10 @@ final class PhotoBookViewController: UIViewController, UICollectionViewDelegate 
         view.addSubview(verticalInteractionView)
 
         let animation = PhotoInfoAnimation()
+        let drawerHeight = viewport.map { $0.height }.filter { $0 > 0 }
         verticalInteractionView.rx.contentOffset
             .map { $0.y }
-            .parallax(over: .interval(from: .just(0), to: drawerHeight.filter { $0 > 0 }))
+            .parallax(over: .interval(from: .just(0), to: drawerHeight))
             .map(animation.drawer(for:))
             .subscribe(onNext: { [weak self] drawer in
                 guard let self = self else { return }

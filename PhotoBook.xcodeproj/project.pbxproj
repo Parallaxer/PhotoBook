@@ -8,19 +8,24 @@
 
 /* Begin PBXBuildFile section */
 		0903AA4B3DC53E3BDCC63054 /* Pods_PhotoBook_SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39CD4E75B02D9962F8B45D5E /* Pods_PhotoBook_SwiftUI.framework */; };
+		0E8C30168D5E40F5CB4066F8 /* AppSupport.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF23A37E1D4A93E900EA41D3 /* AppSupport.xcassets */; };
+		1FB9F887A4EAC0646AAD54FB /* IrisMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E928AFBC1CC15203C6B66F3 /* IrisMotion.swift */; };
 		2CC965A2230C4FC14D17F6E0 /* Pods_PhotoBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74442D920342C7187A2284C9 /* Pods_PhotoBook.framework */; };
+		33A248A83916E8783D59D972 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AFD6F1591D47F99400F18036 /* Assets.xcassets */; };
+		5829D87ED4C14A0B3BB1036D /* OpticalPortrait.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68FB12CEE4BDD55CBD43F3EB /* OpticalPortrait.swift */; };
+		66ED96AEA417C566042FDC6E /* PhotoBookAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846FAB6C25A2E9FB001FD28B /* PhotoBookAnimation.swift */; };
+		68EB8A08D3135EA4AAACE71C /* IrisApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05EA70FA283A0925E160CFB9 /* IrisApp.swift */; };
+		6DD3CEA647977D1282F5CDAB /* IrisBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6893A8529F5D3128577C8CC1 /* IrisBook.swift */; };
 		8401EC072357D4CA006E5D60 /* InfinitePageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8401EC062357D4CA006E5D60 /* InfinitePageView.swift */; };
-		8418510426586414005C4B3F /* OptionalType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8418510326586414005C4B3F /* OptionalType.swift */; };
-		8418510626586436005C4B3F /* ObservableType+skipNil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8418510526586436005C4B3F /* ObservableType+skipNil.swift */; };
 		846FAB6025A2D945001FD28B /* PhotoInfoAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846FAB5F25A2D945001FD28B /* PhotoInfoAnimation.swift */; };
 		846FAB6D25A2E9FB001FD28B /* PhotoBookAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846FAB6C25A2E9FB001FD28B /* PhotoBookAnimation.swift */; };
 		84FA3B18277119BD002937DB /* PhotoBookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84FA3B17277119BD002937DB /* PhotoBookApp.swift */; };
 		84FA3B1A277119BD002937DB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84FA3B19277119BD002937DB /* ContentView.swift */; };
-		AB6D51A377BC6F1600BB8266 /* InfinitePageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D51A277BC6F1600BB8266 /* InfinitePageView.swift */; };
-		84FA3B1F277119BE002937DB /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 84FA3B1E277119BE002937DB /* Preview Assets.xcassets */; };
 		84FA3B2427711AB2002937DB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AFD6F1591D47F99400F18036 /* Assets.xcassets */; };
 		84FA3B2527711AB5002937DB /* AppSupport.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF23A37E1D4A93E900EA41D3 /* AppSupport.xcassets */; };
 		84FA3B2627713F6D002937DB /* PhotoInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0D58501D498A6D00FB6E5E /* PhotoInfo.swift */; };
+		9D37B137A08A5D0AA02D3B24 /* ContactSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB6654BDEC9FBE9408A8F30 /* ContactSheet.swift */; };
+		AB6D51A377BC6F1600BB8266 /* InfinitePageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D51A277BC6F1600BB8266 /* InfinitePageView.swift */; };
 		AF0D585C1D498A6D00FB6E5E /* PhotoInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0D58501D498A6D00FB6E5E /* PhotoInfo.swift */; };
 		AF0D58641D498A6D00FB6E5E /* PhotoInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0D585B1D498A6D00FB6E5E /* PhotoInfoView.swift */; };
 		AF23A37F1D4A93E900EA41D3 /* AppSupport.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AF23A37E1D4A93E900EA41D3 /* AppSupport.xcassets */; };
@@ -32,29 +37,38 @@
 		AFD6F16C1D47F99400F18036 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AFD6F15C1D47F99400F18036 /* Main.storyboard */; };
 		AFD6F16E1D47F99400F18036 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD6F1601D47F99400F18036 /* AppDelegate.swift */; };
 		AFE621352796130F00B3C204 /* PhotoBookItemAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFE621342796130F00B3C204 /* PhotoBookItemAnimation.swift */; };
+		B667A03958B41F0F24E18DB7 /* Pods_PhotoBook_Iris.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 67865BA6B76B3A06B64BEAD8 /* Pods_PhotoBook_Iris.framework */; };
 		B87FD2AC67DF675FAC001542 /* PhotoBookAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846FAB6C25A2E9FB001FD28B /* PhotoBookAnimation.swift */; };
 		B87FD2AC67DF675FAC001543 /* PhotoInfoAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846FAB5F25A2D945001FD28B /* PhotoInfoAnimation.swift */; };
 		B87FD2AC67DF675FAC001544 /* InfinitePageAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87FD2AC67DF675FAC001541 /* InfinitePageAnimation.swift */; };
 		B87FD2AC67DF675FAC001545 /* InfinitePageAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87FD2AC67DF675FAC001541 /* InfinitePageAnimation.swift */; };
+		CD2AFA9ADED0B030CAB102B0 /* Plate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71DF484128505DC21711AFE0 /* Plate.swift */; };
+		ECFB2100ADF15D74C9E4ABD4 /* PhotoInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF0D58501D498A6D00FB6E5E /* PhotoInfo.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		05EA70FA283A0925E160CFB9 /* IrisApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IrisApp.swift; sourceTree = "<group>"; };
+		2AB6654BDEC9FBE9408A8F30 /* ContactSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContactSheet.swift; sourceTree = "<group>"; };
 		39CD4E75B02D9962F8B45D5E /* Pods_PhotoBook_SwiftUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PhotoBook_SwiftUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C6FF10D79BA8A164E3E4968 /* Pods-PhotoBook-SwiftUI.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoBook-SwiftUI.release.xcconfig"; path = "Pods/Target Support Files/Pods-PhotoBook-SwiftUI/Pods-PhotoBook-SwiftUI.release.xcconfig"; sourceTree = "<group>"; };
+		519A59E8134C9C089839A607 /* PhotoBook-Iris.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "PhotoBook-Iris.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		67865BA6B76B3A06B64BEAD8 /* Pods_PhotoBook_Iris.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PhotoBook_Iris.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		6893A8529F5D3128577C8CC1 /* IrisBook.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IrisBook.swift; sourceTree = "<group>"; };
+		68FB12CEE4BDD55CBD43F3EB /* OpticalPortrait.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OpticalPortrait.swift; sourceTree = "<group>"; };
+		6E928AFBC1CC15203C6B66F3 /* IrisMotion.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IrisMotion.swift; sourceTree = "<group>"; };
+		71DF484128505DC21711AFE0 /* Plate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Plate.swift; sourceTree = "<group>"; };
 		71E42CA57E1D4D3026E3436E /* Pods-PhotoBook.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoBook.release.xcconfig"; path = "Pods/Target Support Files/Pods-PhotoBook/Pods-PhotoBook.release.xcconfig"; sourceTree = "<group>"; };
 		74442D920342C7187A2284C9 /* Pods_PhotoBook.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PhotoBook.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		7BB2F41215B056B5670BBD68 /* Pods-PhotoBook-Iris.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoBook-Iris.debug.xcconfig"; path = "Pods/Target Support Files/Pods-PhotoBook-Iris/Pods-PhotoBook-Iris.debug.xcconfig"; sourceTree = "<group>"; };
 		8401EC062357D4CA006E5D60 /* InfinitePageView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InfinitePageView.swift; sourceTree = "<group>"; };
-		8418510326586414005C4B3F /* OptionalType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionalType.swift; sourceTree = "<group>"; };
-		8418510526586436005C4B3F /* ObservableType+skipNil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ObservableType+skipNil.swift"; sourceTree = "<group>"; };
 		846FAB5F25A2D945001FD28B /* PhotoInfoAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoInfoAnimation.swift; sourceTree = "<group>"; };
 		846FAB6C25A2E9FB001FD28B /* PhotoBookAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoBookAnimation.swift; sourceTree = "<group>"; };
 		84FA3B15277119BD002937DB /* PhotoBook-SwiftUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "PhotoBook-SwiftUI.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		84FA3B17277119BD002937DB /* PhotoBookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoBookApp.swift; sourceTree = "<group>"; };
 		84FA3B19277119BD002937DB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		AB6D51A277BC6F1600BB8266 /* InfinitePageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfinitePageView.swift; sourceTree = "<group>"; };
-		84FA3B1E277119BE002937DB /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		8E2157EFC1354BEED5873D3D /* Pods-PhotoBook-SwiftUI.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoBook-SwiftUI.debug.xcconfig"; path = "Pods/Target Support Files/Pods-PhotoBook-SwiftUI/Pods-PhotoBook-SwiftUI.debug.xcconfig"; sourceTree = "<group>"; };
 		8F2124EBF64BB9101AE05257 /* Pods-PhotoBook.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoBook.debug.xcconfig"; path = "Pods/Target Support Files/Pods-PhotoBook/Pods-PhotoBook.debug.xcconfig"; sourceTree = "<group>"; };
+		AB6D51A277BC6F1600BB8266 /* InfinitePageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfinitePageView.swift; sourceTree = "<group>"; };
 		AF0D58451D4978EB00FB6E5E /* LICENSE.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = LICENSE.md; sourceTree = "<group>"; };
 		AF0D58461D4978EB00FB6E5E /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		AF0D58501D498A6D00FB6E5E /* PhotoInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PhotoInfo.swift; sourceTree = "<group>"; };
@@ -72,9 +86,18 @@
 		AFD6F1601D47F99400F18036 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AFE621342796130F00B3C204 /* PhotoBookItemAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoBookItemAnimation.swift; sourceTree = "<group>"; };
 		B87FD2AC67DF675FAC001541 /* InfinitePageAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfinitePageAnimation.swift; sourceTree = "<group>"; };
+		BD77807BB4E500919785AE56 /* Pods-PhotoBook-Iris.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoBook-Iris.release.xcconfig"; path = "Pods/Target Support Files/Pods-PhotoBook-Iris/Pods-PhotoBook-Iris.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		633C969298A1BA0FBA692164 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B667A03958B41F0F24E18DB7 /* Pods_PhotoBook_Iris.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		84FA3B12277119BD002937DB /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -94,13 +117,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		84185102265863FB005C4B3F /* Extensions */ = {
+		2BA658E3E8750FCFF1343091 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				8418510326586414005C4B3F /* OptionalType.swift */,
-				8418510526586436005C4B3F /* ObservableType+skipNil.swift */,
+				6893A8529F5D3128577C8CC1 /* IrisBook.swift */,
+				68FB12CEE4BDD55CBD43F3EB /* OpticalPortrait.swift */,
+				2AB6654BDEC9FBE9408A8F30 /* ContactSheet.swift */,
 			);
-			path = Extensions;
+			path = Views;
 			sourceTree = "<group>";
 		};
 		846FAB5E25A2D928001FD28B /* Animations */ = {
@@ -113,20 +137,31 @@
 			path = Animations;
 			sourceTree = "<group>";
 		};
-		84FA3B1D277119BE002937DB /* Preview Content */ = {
+		90B8E93BEEA83F1F237DF07F /* Iris */ = {
 			isa = PBXGroup;
 			children = (
-				84FA3B1E277119BE002937DB /* Preview Assets.xcassets */,
+				99FB99069D2D3FAF672E8654 /* Sources */,
 			);
-			path = "Preview Content";
+			path = Iris;
 			sourceTree = "<group>";
 		};
-		84FE462123777A3D00620FC4 /* InfinitePageView */ = {
+		99FB99069D2D3FAF672E8654 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				8401EC062357D4CA006E5D60 /* InfinitePageView.swift */,
+				2BA658E3E8750FCFF1343091 /* Views */,
+				A24F87529F235FE878E022ED /* Animations */,
+				05EA70FA283A0925E160CFB9 /* IrisApp.swift */,
+				71DF484128505DC21711AFE0 /* Plate.swift */,
 			);
-			path = InfinitePageView;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A24F87529F235FE878E022ED /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				6E928AFBC1CC15203C6B66F3 /* IrisMotion.swift */,
+			);
+			path = Animations;
 			sourceTree = "<group>";
 		};
 		AF0D584F1D498A6D00FB6E5E /* Models */ = {
@@ -148,10 +183,10 @@
 		AF0D58571D498A6D00FB6E5E /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				84FE462123777A3D00620FC4 /* InfinitePageView */,
 				AF28B33E1D5135CF004CE62E /* PhotoBookCollectionViewCell.swift */,
 				AF2AE68E1D511F9A00037F2F /* PhotoBookCollectionViewLayout.swift */,
 				AF0D585B1D498A6D00FB6E5E /* PhotoInfoView.swift */,
+				8401EC062357D4CA006E5D60 /* InfinitePageView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -162,6 +197,7 @@
 				AF50D65F27F7A41A00BD6F8E /* Shared */,
 				AF50D65A27F7A3D300BD6F8E /* SwiftUI */,
 				AF50D65927F7A3A500BD6F8E /* UIKit */,
+				90B8E93BEEA83F1F237DF07F /* Iris */,
 				AFB18E6B1D552BA6007534A5 /* CHANGELOG.md */,
 				AF0D58451D4978EB00FB6E5E /* LICENSE.md */,
 				AF0D58461D4978EB00FB6E5E /* README.md */,
@@ -176,6 +212,7 @@
 			children = (
 				AF1749C41D47F6A5006244D9 /* PhotoBook.app */,
 				84FA3B15277119BD002937DB /* PhotoBook-SwiftUI.app */,
+				519A59E8134C9C089839A607 /* PhotoBook-Iris.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -202,6 +239,7 @@
 			children = (
 				AFD6F15A1D47F99400F18036 /* LaunchScreen.storyboard */,
 				AFD6F15C1D47F99400F18036 /* Main.storyboard */,
+				AFD6F15E1D47F99400F18036 /* Info.plist */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -212,7 +250,6 @@
 				AFD6F1601D47F99400F18036 /* AppDelegate.swift */,
 				AF0D58551D498A6D00FB6E5E /* View Controllers */,
 				AF0D58571D498A6D00FB6E5E /* Views */,
-				84185102265863FB005C4B3F /* Extensions */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -222,9 +259,7 @@
 			children = (
 				AFE62133279612F100B3C204 /* Animations */,
 				84FA3B17277119BD002937DB /* PhotoBookApp.swift */,
-				84FA3B19277119BD002937DB /* ContentView.swift */,
-				AB6D51A277BC6F1600BB8266 /* InfinitePageView.swift */,
-				84FA3B1D277119BE002937DB /* Preview Content */,
+				B8F74435710C340B3EB4070F /* Views */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -243,7 +278,6 @@
 			children = (
 				AF23A37E1D4A93E900EA41D3 /* AppSupport.xcassets */,
 				AFD6F1591D47F99400F18036 /* Assets.xcassets */,
-				AFD6F15E1D47F99400F18036 /* Info.plist */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -265,11 +299,21 @@
 			path = Animations;
 			sourceTree = "<group>";
 		};
+		B8F74435710C340B3EB4070F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				84FA3B19277119BD002937DB /* ContentView.swift */,
+				AB6D51A277BC6F1600BB8266 /* InfinitePageView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		D5761A658F4AD354BE464F58 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				74442D920342C7187A2284C9 /* Pods_PhotoBook.framework */,
 				39CD4E75B02D9962F8B45D5E /* Pods_PhotoBook_SwiftUI.framework */,
+				67865BA6B76B3A06B64BEAD8 /* Pods_PhotoBook_Iris.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -281,6 +325,8 @@
 				71E42CA57E1D4D3026E3436E /* Pods-PhotoBook.release.xcconfig */,
 				8E2157EFC1354BEED5873D3D /* Pods-PhotoBook-SwiftUI.debug.xcconfig */,
 				4C6FF10D79BA8A164E3E4968 /* Pods-PhotoBook-SwiftUI.release.xcconfig */,
+				BD77807BB4E500919785AE56 /* Pods-PhotoBook-Iris.release.xcconfig */,
+				7BB2F41215B056B5670BBD68 /* Pods-PhotoBook-Iris.debug.xcconfig */,
 			);
 			name = Pods;
 			sourceTree = "<group>";
@@ -288,6 +334,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2C5B8A82F7C2924D8625ECE7 /* PhotoBook-Iris */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F04635814B41DB3EE05FF438 /* Build configuration list for PBXNativeTarget "PhotoBook-Iris" */;
+			buildPhases = (
+				06DFA76A13216339C6EBD89B /* [CP] Check Pods Manifest.lock */,
+				8942212C12848528A1FEE881 /* Sources */,
+				633C969298A1BA0FBA692164 /* Frameworks */,
+				3C0356D6EFAD733EF63A5DE4 /* Resources */,
+				98044DB18C835CD64BF8E88D /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "PhotoBook-Iris";
+			productName = "PhotoBook-Iris";
+			productReference = 519A59E8134C9C089839A607 /* PhotoBook-Iris.app */;
+			productType = "com.apple.product-type.application";
+		};
 		84FA3B14277119BD002937DB /* PhotoBook-SwiftUI */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 84FA3B20277119BE002937DB /* Build configuration list for PBXNativeTarget "PhotoBook-SwiftUI" */;
@@ -336,9 +401,13 @@
 				LastUpgradeCheck = 1100;
 				ORGANIZATIONNAME = "Maxody Softworks";
 				TargetAttributes = {
+					2C5B8A82F7C2924D8625ECE7 = {
+						DevelopmentTeam = 72ZM9DW9AC;
+						ProvisioningStyle = Automatic;
+					};
 					84FA3B14277119BD002937DB = {
 						CreatedOnToolsVersion = 13.0;
-						DevelopmentTeam = HRBG48QY58;
+						DevelopmentTeam = 72ZM9DW9AC;
 						ProvisioningStyle = Automatic;
 					};
 					AF1749C31D47F6A5006244D9 = {
@@ -365,16 +434,25 @@
 			targets = (
 				AF1749C31D47F6A5006244D9 /* PhotoBook */,
 				84FA3B14277119BD002937DB /* PhotoBook-SwiftUI */,
+				2C5B8A82F7C2924D8625ECE7 /* PhotoBook-Iris */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		3C0356D6EFAD733EF63A5DE4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E8C30168D5E40F5CB4066F8 /* AppSupport.xcassets in Resources */,
+				33A248A83916E8783D59D972 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		84FA3B13277119BD002937DB /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				84FA3B1F277119BE002937DB /* Preview Assets.xcassets in Resources */,
 				84FA3B2527711AB5002937DB /* AppSupport.xcassets in Resources */,
 				84FA3B2427711AB2002937DB /* Assets.xcassets in Resources */,
 			);
@@ -416,6 +494,28 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		06DFA76A13216339C6EBD89B /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-PhotoBook-Iris-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		0E5E0A2326FD544B0D5C380B /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -432,6 +532,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		98044DB18C835CD64BF8E88D /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoBook-Iris/Pods-PhotoBook-Iris-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/Parallaxer-Base-Combine/Parallaxer.framework",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Parallaxer.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoBook-Iris/Pods-PhotoBook-Iris-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		C4BCF26E9157780CC93911BF /* [CP] Embed Pods Frameworks */ = {
@@ -463,7 +581,6 @@
 				"${BUILT_PRODUCTS_DIR}/RxCocoa/RxCocoa.framework",
 				"${BUILT_PRODUCTS_DIR}/RxRelay/RxRelay.framework",
 				"${BUILT_PRODUCTS_DIR}/RxSwift/RxSwift.framework",
-				"${BUILT_PRODUCTS_DIR}/RxSwiftExt/RxSwiftExt.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
@@ -471,7 +588,6 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxCocoa.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxRelay.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxSwift.framework",
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RxSwiftExt.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -496,6 +612,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8942212C12848528A1FEE881 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68EB8A08D3135EA4AAACE71C /* IrisApp.swift in Sources */,
+				CD2AFA9ADED0B030CAB102B0 /* Plate.swift in Sources */,
+				1FB9F887A4EAC0646AAD54FB /* IrisMotion.swift in Sources */,
+				6DD3CEA647977D1282F5CDAB /* IrisBook.swift in Sources */,
+				5829D87ED4C14A0B3BB1036D /* OpticalPortrait.swift in Sources */,
+				9D37B137A08A5D0AA02D3B24 /* ContactSheet.swift in Sources */,
+				ECFB2100ADF15D74C9E4ABD4 /* PhotoInfo.swift in Sources */,
+				66ED96AEA417C566042FDC6E /* PhotoBookAnimation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		AF1749C01D47F6A5006244D9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -507,9 +638,7 @@
 				AF28B33D1D5132E4004CE62E /* PhotoBookViewController.swift in Sources */,
 				846FAB6025A2D945001FD28B /* PhotoInfoAnimation.swift in Sources */,
 				AFD6F16E1D47F99400F18036 /* AppDelegate.swift in Sources */,
-				8418510626586436005C4B3F /* ObservableType+skipNil.swift in Sources */,
 				AF28B33F1D5135CF004CE62E /* PhotoBookCollectionViewCell.swift in Sources */,
-				8418510426586414005C4B3F /* OptionalType.swift in Sources */,
 				AF2AE68F1D511F9A00037F2F /* PhotoBookCollectionViewLayout.swift in Sources */,
 				AF0D58641D498A6D00FB6E5E /* PhotoInfoView.swift in Sources */,
 			);
@@ -537,21 +666,53 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		2FAE74A43B647C2C2AC22F23 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BD77807BB4E500919785AE56 /* Pods-PhotoBook-Iris.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 72ZM9DW9AC;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Iris;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "Maxody.PhotoBook-Iris";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		84FA3B21277119BE002937DB /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 8E2157EFC1354BEED5873D3D /* Pods-PhotoBook-SwiftUI.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"SwiftUI/Sources/Preview Content\"";
-				DEVELOPMENT_TEAM = HRBG48QY58;
+				DEVELOPMENT_TEAM = 72ZM9DW9AC;
 				ENABLE_PREVIEWS = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -578,15 +739,12 @@
 			baseConfigurationReference = 4C6FF10D79BA8A164E3E4968 /* Pods-PhotoBook-SwiftUI.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
 				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"SwiftUI/Sources/Preview Content\"";
 				DEVELOPMENT_TEAM = 8AG9Z95GJN;
 				ENABLE_PREVIEWS = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -607,6 +765,40 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
+		};
+		ABB9053F1DCF79592894F9E4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7BB2F41215B056B5670BBD68 /* Pods-PhotoBook-Iris.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 72ZM9DW9AC;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Iris;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "Maxody.PhotoBook-Iris";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 		AF1749D41D47F6A5006244D9 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -731,7 +923,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = RG76J9B7LZ;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
-				INFOPLIST_FILE = "$(SRCROOT)/Shared/Resources/Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/UIKit/Resources/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.maxody.PhotoBook;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -748,7 +940,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
-				INFOPLIST_FILE = "$(SRCROOT)/Shared/Resources/Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/UIKit/Resources/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = com.maxody.PhotoBook;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -784,6 +976,15 @@
 			buildConfigurations = (
 				AF1749D71D47F6A5006244D9 /* Debug */,
 				AF1749D81D47F6A5006244D9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F04635814B41DB3EE05FF438 /* Build configuration list for PBXNativeTarget "PhotoBook-Iris" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2FAE74A43B647C2C2AC22F23 /* Release */,
+				ABB9053F1DCF79592894F9E4 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

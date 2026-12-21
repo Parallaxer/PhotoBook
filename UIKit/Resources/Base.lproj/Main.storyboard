@@ -59,14 +59,6 @@
                                     <constraint firstAttribute="width" constant="180" id="JEJ-8R-6jU"/>
                                     <constraint firstAttribute="height" constant="30" id="Vs0-WV-fVU"/>
                                 </constraints>
-                                <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="number" keyPath="numberOfPages">
-                                        <integer key="value" value="10"/>
-                                    </userDefinedRuntimeAttribute>
-                                    <userDefinedRuntimeAttribute type="number" keyPath="maxNumberOfWaypoints">
-                                        <integer key="value" value="5"/>
-                                    </userDefinedRuntimeAttribute>
-                                </userDefinedRuntimeAttributes>
                             </view>
                             <view clipsSubviews="YES" alpha="0.5" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sc7-Bg-FH5" customClass="PhotoInfoView" customModule="PhotoBook" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="367" width="375" height="300"/>

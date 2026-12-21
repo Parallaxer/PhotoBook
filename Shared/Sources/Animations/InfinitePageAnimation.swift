@@ -14,6 +14,10 @@ struct Waypoint {
 }
 
 enum InfinitePageAnimation {
+    static func dotCount(for pageCount: Int) -> Int {
+        min(pageCount, 5)
+    }
+
     /// The cursor moves to the center, the waypoints scroll past it, then it moves to the last dot.
     /// For ten pages and five dots these three intervals are [0, 2], [2, 7], and [7, 9].
     static func indicator(for book: PhotoBookAnimation, dotCount: Int) -> IndicatorEffect {

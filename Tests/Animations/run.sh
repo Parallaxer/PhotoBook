@@ -11,6 +11,6 @@ xcrun swiftc -module-cache-path "$out/cache" -module-name Parallaxer \
     -emit-library -o "$out/libParallaxer.dylib" \
     "$sources"/Base/*.swift "$sources"/Base/*/*.swift "$sources"/Combine/*.swift
 xcrun swiftc -module-cache-path "$out/cache" -I "$out" -L "$out" -lParallaxer \
-    Shared/Sources/Animations/*.swift SwiftUI/Sources/Animations/*.swift \
+    Shared/Sources/Animations/*.swift SwiftUI/Sources/Animations/*.swift Iris/Sources/Animations/*.swift \
     Tests/Animations/main.swift -o "$out/check"
 "$out/check"

@@ -1,78 +1,42 @@
 import UIKit
 
-struct PhotoInfo: Identifiable {
-    
+struct PhotoInfo {
     let title: String
     let detail: String
-    var image: UIImage
-    let id: Int
+    let image: UIImage
 }
 
 extension PhotoInfo {
-    
-    static var defaultPhotos: [PhotoInfo] {
-        return [
-            PhotoInfo(
-                title: "Eagle owl",
-                detail: "One of the largest species of owl, with distinctive orange eyes.",
-                image: UIImage(named: "owl")!,
-                id: 0
-            ),
-            PhotoInfo(
-                title: "Tabby cat",
-                detail: "Destroyer of worlds, drinker of milk.",
-                image: UIImage(named: "cat-brown")!,
-                id: 1
-            ),
-            PhotoInfo(
-                title: "Bullfinch",
-                detail: "A family oriented bird, usually seen in pairs.",
-                image: UIImage(named: "bullfinch")!,
-                id: 2
-            ),
-            PhotoInfo(
-                title: "Horse",
-                detail: "A majestic creature with the ability to sleep while standing.",
-                image: UIImage(named: "horse")!,
-                id: 3
-            ),
-            PhotoInfo(
-                title: "Tabby cat",
-                detail: "Stalker of the unsuspecting, lover of belly rubs.",
-                image: UIImage(named: "cat-silver")!,
-                id: 4
-            ),
+    static let portraits = [
+        PhotoInfo(
+            title: "Eagle owl",
+            detail: "One of the largest species of owl, with distinctive orange eyes.",
+            image: UIImage(named: "owl")!
+        ),
+        PhotoInfo(
+            title: "Tabby cat",
+            detail: "Destroyer of worlds, drinker of milk.",
+            image: UIImage(named: "cat-brown")!
+        ),
+        PhotoInfo(
+            title: "Bullfinch",
+            detail: "A family oriented bird, usually seen in pairs.",
+            image: UIImage(named: "bullfinch")!
+        ),
+        PhotoInfo(
+            title: "Horse",
+            detail: "A majestic creature with the ability to sleep while standing.",
+            image: UIImage(named: "horse")!
+        ),
+        PhotoInfo(
+            title: "Tabby cat",
+            detail: "Stalker of the unsuspecting, lover of belly rubs.",
+            image: UIImage(named: "cat-silver")!
+        )
+    ]
 
-            PhotoInfo(
-                title: "Eagle owl",
-                detail: "One of the largest species of owl, with distinctive orange eyes.",
-                image: UIImage(named: "owl")!,
-                id: 5
-            ),
-            PhotoInfo(
-                title: "Tabby cat",
-                detail: "Destroyer of worlds, drinker of milk.",
-                image: UIImage(named: "cat-brown")!,
-                id: 6
-            ),
-            PhotoInfo(
-                title: "Bullfinch",
-                detail: "A family oriented bird, usually seen in pairs.",
-                image: UIImage(named: "bullfinch")!,
-                id: 7
-            ),
-            PhotoInfo(
-                title: "Horse",
-                detail: "A majestic creature with the ability to sleep while standing.",
-                image: UIImage(named: "horse")!,
-                id: 8
-            ),
-            PhotoInfo(
-                title: "Tabby cat",
-                detail: "Stalker of the unsuspecting, lover of belly rubs.",
-                image: UIImage(named: "cat-silver")!,
-                id: 9
-            )
-        ]
+    static var defaultPhotos: [PhotoInfo] {
+        // Repeat the five photos so the indicator scrolls through ten pages.
+        portraits + portraits
     }
 }

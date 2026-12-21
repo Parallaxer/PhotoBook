@@ -20,7 +20,8 @@ check(photo.appearance, Appearance(scale: 0.85, opacity: 0.5))
 
 // Feed the same swipe to UIKit in points and to SwiftUI in local page coordinates.
 for count in [1, 2, 3, 4, 5, 6, 10, 12, 25] {
-    let dots = min(count, 5)
+    let dots = InfinitePageAnimation.dotCount(for: count)
+    precondition(dots == min(count, 5))
     let width: CGFloat = 390
     let range = try? ParallaxInterval(from: 0, to: width * CGFloat(count - 1))
     for step in -50...((count - 1) * 100 + 50) {
@@ -78,4 +79,26 @@ for step in -20...120 {
     check(drawer.book.scale, 1 - 0.1 * progress)
     check(drawer.book.opacity, 1 - 0.25 * Double(progress))
 }
+// Iris uses the same positions for swipes, taps and scrubbing in either direction.
+for step in -10...410 {
+    let page = CGFloat(step) / 100
+    let frame = IrisMotion(page: page, count: 5, depth: 0, reduced: false)
+    precondition((0..<5).contains(frame.lower) && (0..<5).contains(frame.upper))
+    precondition(frame.outer.position >= frame.middle.position && frame.middle.position >= frame.inner.position)
+    // The expanding contact prints must always fill exactly one strip.
+    check((0..<5).reduce(CGFloat.zero) { $0 + frame.emphasis($1).parallaxValue() }, 1)
+    if step.isMultiple(of: 100) {
+        check(frame.pulse.position, 0)
+        check(frame.emphasis(step / 100).position, 1)
+    }
+}
+let midTurn = IrisMotion(page: 1.5, count: 5, depth: 0.25, reduced: false)
+check(midTurn.turn.point(from: CGPoint(x: 10, y: 15), to: CGPoint(x: 60, y: 0)).x, 35)
+check(midTurn.alignment.point(from: .zero, to: .zero).x, 0)
+check(midTurn.pulse.position, 1)
+check(midTurn.caption.position, 0)
+let opened = IrisMotion(page: 4, count: 5, depth: 1, reduced: false)
+check(opened.lens.position, 1)
+check(opened.caption.position, 1)
+check(opened.strip.position, 1)
 print("PhotoBook animation checks passed.")

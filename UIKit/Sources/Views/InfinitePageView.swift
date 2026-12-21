@@ -1,28 +1,13 @@
 import UIKit
 
-@IBDesignable
-public final class InfinitePageView: UIView {
-    @IBInspectable public var numberOfPages: Int = 0 {
-        didSet { buildUI() }
-    }
-
-    /// An odd number keeps the middle waypoint at the center of the view.
-    @IBInspectable public var maxNumberOfWaypoints: Int = 5 {
-        didSet { buildUI() }
-    }
-
+final class InfinitePageView: UIView {
     private var waypoints: [UIView] = []
     private let cursor = UIView()
     private var book = PhotoBookAnimation(page: 0, pageCount: 0)
 
-    public override func awakeFromNib() {
-        super.awakeFromNib()
-        buildUI()
-    }
-
-    private func buildUI() {
+    func configure(pageCount: Int) {
         waypoints.forEach { $0.removeFromSuperview() }
-        let count = max(0, min(numberOfPages, maxNumberOfWaypoints))
+        let count = InfinitePageAnimation.dotCount(for: pageCount)
         waypoints = (0..<count).map { _ in
             let view = UIView()
             view.backgroundColor = UIColor(white: 1, alpha: 0.5)
@@ -35,7 +20,7 @@ public final class InfinitePageView: UIView {
         setNeedsLayout()
     }
 
-    public override func layoutSubviews() {
+    override func layoutSubviews() {
         super.layoutSubviews()
         guard !waypoints.isEmpty else { return }
 

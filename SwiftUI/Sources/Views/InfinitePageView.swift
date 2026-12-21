@@ -5,7 +5,7 @@ struct InfinitePageView: View {
     let pageCount: Int
 
     var body: some View {
-        let count = min(pageCount, 5)
+        let count = InfinitePageAnimation.dotCount(for: pageCount)
         if count > 0 {
             let diameter = 2 * floor(90 / CGFloat(count))
             let indicator = InfinitePageAnimation.indicator(for: book, dotCount: count)

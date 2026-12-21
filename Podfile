@@ -17,19 +17,19 @@ target 'PhotoBook' do
 
   pod 'RxCocoa', '~> 5.0.0'
   pod 'RxSwift', '~> 5.0.0'
-  pod 'RxSwiftExt'
-  
+
   # TEMPORARY - Change to cocoapod format before merging to master.
   pod 'Parallaxer/RxSwift',
     :git => 'https://github.com/Parallaxer/Parallaxer.git',
     :branch => 'combine'
 end
 
-target 'PhotoBook-SwiftUI' do
-  use_frameworks!
-  
-  # TEMPORARY - Change to cocoapod format before merging to master.
-  pod 'Parallaxer/Combine',
-    :git => 'https://github.com/Parallaxer/Parallaxer.git',
-    :branch => 'combine'
+['PhotoBook-SwiftUI', 'PhotoBook-Iris'].each do |app|
+  target app do
+    use_frameworks!
+
+    pod 'Parallaxer/Combine',
+      :git => 'https://github.com/Parallaxer/Parallaxer.git',
+      :branch => 'combine'
+  end
 end
